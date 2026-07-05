@@ -1,0 +1,4 @@
+/* Legacy App.css kept minimal — most styling lives in Tailwind and index.css */
+.App {
+    min-height: 100vh;
+}

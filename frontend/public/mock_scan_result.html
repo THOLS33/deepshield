@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DeepShield — Scan Result Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03060a; --panel:#0a1017; --line:#1c2733;
+  --text:#e6edf3; --dim:#8a99a8; --cyan:#00E5FF; --purple:#a97bff; --red:#ff2d6b; --amber:#ffcc00;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;}
+body{
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(0,229,255,.08), transparent 60%),
+    radial-gradient(ellipse 700px 400px at 100% 100%, rgba(255,45,107,.05), transparent 60%);
+  padding:40px 60px 60px;
+}
+.wrap{max-width:1700px;margin:0 auto}
+.head{margin-bottom:26px}
+.eyebrow{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase}
+h1{font-family:"Space Grotesk";font-weight:700;font-size:38px;letter-spacing:-.02em;margin:6px 0 6px}
+.sub{color:var(--dim)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+
+.imgwrap{position:relative;aspect-ratio:1/1;background:#000}
+.imgwrap img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{
+  position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:8px;background:rgba(3,6,10,.7);
+  backdrop-filter:blur(8px);border:1px solid var(--line);font-family:"JetBrains Mono";font-size:10px;letter-spacing:.25em;text-transform:uppercase;
+}
+.tag.pri{color:var(--cyan);border-color:rgba(0,229,255,.4)}
+.overlay-ring{
+  position:absolute;border:2px solid var(--red);border-radius:6px;box-shadow:0 0 0 999px rgba(255,45,107,.05) inset,0 0 24px rgba(255,45,107,.35);
+}
+.overlay-ring::after{
+  content:"";position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border:1px solid var(--cyan);border-radius:6px;opacity:.7;
+}
+.overlay-label{
+  position:absolute;font-family:"JetBrains Mono";font-size:10px;padding:2px 6px;background:rgba(255,45,107,.9);
+  color:#fff;letter-spacing:.15em;text-transform:uppercase;
+}
+.scanline{
+  position:absolute;left:0;right:0;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan);top:50%;
+}
+
+/* verdict card */
+.verdict{padding:26px}
+.vd-row{display:flex;align-items:center;gap:24px}
+.gauge{width:160px;height:160px;position:relative;flex-shrink:0}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-lbl{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.25em;color:var(--red)}
+.gauge-val{font-family:"Space Grotesk";font-size:32px;font-weight:700;letter-spacing:-.02em}
+.gauge-sub{font-family:"JetBrains Mono";font-size:9px;letter-spacing:.25em;color:var(--dim);text-transform:uppercase}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;
+  font-family:"JetBrains Mono";font-size:11px;letter-spacing:.15em;text-transform:uppercase;border:1px solid;
+}
+.pill.fake{color:var(--red);background:rgba(255,45,107,.08);border-color:rgba(255,45,107,.4)}
+h2.summary{font-family:"Space Grotesk";font-size:22px;line-height:1.25;margin:10px 0 6px;font-weight:700;letter-spacing:-.01em}
+.hash{font-family:"JetBrains Mono";font-size:11px;color:var(--dim);word-break:break-all}
+
+/* artifacts */
+.card-hdr{padding:22px 26px 14px;color:var(--dim);font-family:"JetBrains Mono";font-size:11px;letter-spacing:.25em;text-transform:uppercase}
+.arts{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 26px 24px}
+.art{
+  padding:14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.02);
+}
+.art.high{border-color:rgba(255,45,107,.4);background:rgba(255,45,107,.06)}
+.art.med{border-color:rgba(255,204,0,.35);background:rgba(255,204,0,.05)}
+.art-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.art-t{font-family:"Space Grotesk";font-weight:700;font-size:14px;text-transform:capitalize}
+.art-s{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.art-d{font-size:12px;color:var(--dim);line-height:1.5}
+
+.signals{padding:22px 26px 26px}
+.sig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.sig{background:rgba(255,255,255,.03);border-radius:10px;padding:10px 12px}
+.sig .k{font-family:"JetBrains Mono";font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.sig .v{font-family:"JetBrains Mono";font-size:14px;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="eyebrow">Forensic Scan</div>
+    <h1>Scan Result</h1>
+    <div class="sub">Detection completed · 4.2s · Session #47a2</div>
+  </div>
+
+  <div class="grid">
+    <!-- LEFT: image + heatmap -->
+    <div class="card">
+      <div class="imgwrap">
+        <img src="https://images.unsplash.com/photo-1673013632948-65b3e5214c89?crop=entropy&cs=srgb&fm=jpg&w=1000&q=70" alt="scan"/>
+        <div class="tag pri">HEATMAP · GRAD-CAM</div>
+        <div class="overlay-ring" style="top:22%;left:32%;width:36%;height:14%;">
+          <div class="overlay-label" style="top:-18px;left:0">EYES</div>
+        </div>
+        <div class="overlay-ring" style="top:52%;left:26%;width:48%;height:20%;">
+          <div class="overlay-label" style="top:-18px;left:0">CHEEK · JAW</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: verdict + artifacts + signals -->
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card verdict">
+        <div class="vd-row">
+          <div class="gauge">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="66" stroke="rgba(255,255,255,.07)" stroke-width="12" fill="none"/>
+              <circle cx="80" cy="80" r="66" stroke="#ff2d6b" stroke-width="12" fill="none" stroke-linecap="round"
+                      stroke-dasharray="414.7" stroke-dashoffset="11.4" transform="rotate(-90 80 80)"
+                      style="filter:drop-shadow(0 0 12px rgba(255,45,107,.6))"/>
+            </svg>
+            <div class="gauge-center">
+              <div class="gauge-lbl">FAKE</div>
+              <div class="gauge-val" style="color:#ff2d6b">97.45%</div>
+              <div class="gauge-sub">confidence</div>
+            </div>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div class="pill fake">
+              <svg width="10" height="10" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l10 20H2z"/></svg>
+              Deepfake detected
+            </div>
+            <h2 class="summary">Multiple synthesis artifacts identified — GAN checkerboarding, over-smoothed skin, eye reflection mismatch.</h2>
+            <div class="hash">hash: 9c53f7c1e0a5b4a3d1e7c8b1f4a5d6e9…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">Detected artifacts</div>
+        <div class="arts">
+          <div class="art high">
+            <div class="art-hdr"><div class="art-t">GAN checkerboarding</div><div class="art-s">HIGH</div></div>
+            <div class="art-d">High-frequency repeating pattern typical of GAN upsampling layers.</div>
+          </div>
+          <div class="art med">
+            <div class="art-hdr"><div class="art-t">Eye asymmetry</div><div class="art-s">MEDIUM</div></div>
+            <div class="art-d">Left and right pupil reflection alignment differ by &gt; 4px.</div>
+          </div>
+          <div class="art med">
+            <div class="art-hdr"><div class="art-t">Skin texture smoothing</div><div class="art-s">MEDIUM</div></div>
+            <div class="art-d">Over-smoothed skin pores lacking natural micro-detail.</div>
+          </div>
+          <div class="art high">
+            <div class="art-hdr"><div class="art-t">Lighting inconsistency</div><div class="art-s">HIGH</div></div>
+            <div class="art-d">Shadow direction inconsistent between forehead and cheek.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card signals">
+        <div style="color:var(--dim);font-family:JetBrains Mono;font-size:11px;letter-spacing:.25em;text-transform:uppercase">Signals</div>
+        <div class="sig-grid">
+          <div class="sig"><div class="k">variance</div><div class="v">4.812</div></div>
+          <div class="sig"><div class="k">edge_energy</div><div class="v">12.3</div></div>
+          <div class="sig"><div class="k">color_balance</div><div class="v">6.7</div></div>
+          <div class="sig"><div class="k">size_kb</div><div class="v">2148</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
