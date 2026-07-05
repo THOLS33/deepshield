@@ -1,0 +1,154 @@
+{
+  "theme_selection": {
+    "domain": "Cybersecurity & Enterprise AI SaaS",
+    "theme": "Dark",
+    "archetype": "Archetype 4 (Swiss & High-Contrast) + Tactical Neon",
+    "reasoning": "The application requires an authoritative, high-tech forensic feel. Deep void black grounds the UI to reduce eye strain for analysts, while high-contrast cyan and purple provide critical 'AI processing' visual cues. The design prioritizes data clarity and structural tension over decorative 'AI slop' gradients."
+  },
+  "typography": {
+    "rules": "Never use Inter or Roboto. Emphasize tracking for small elements to convey precision.",
+    "fonts": {
+      "headings": "Cabinet Grotesk",
+      "body": "Plus Jakarta Sans",
+      "mono_and_data": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter uppercase",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "body": "text-base font-normal leading-relaxed text-muted-foreground",
+      "labels": "text-xs font-mono uppercase tracking-[0.2em] text-primary/80",
+      "data_values": "text-3xl sm:text-4xl font-mono font-medium tracking-tight"
+    },
+    "install_command": "yarn add @fontsource/cabinet-grotesk @fontsource/plus-jakarta-sans @fontsource/jetbrains-mono"
+  },
+  "color_palette": {
+    "strategy": "The 'Void & Voltage' Palette. 90% of the UI is monochrome black/gray. Color is strictly reserved for actions, data visualization, and AI confidence/heatmap indicators.",
+    "tailwind_hsl_vars": {
+      "light": {
+        "--background": "0 0% 100%",
+        "--foreground": "240 10% 3.9%",
+        "--card": "0 0% 100%",
+        "--card-foreground": "240 10% 3.9%",
+        "--popover": "0 0% 100%",
+        "--popover-foreground": "240 10% 3.9%",
+        "--primary": "186 100% 40%",
+        "--primary-foreground": "0 0% 100%",
+        "--secondary": "258 90% 66%",
+        "--secondary-foreground": "0 0% 100%",
+        "--muted": "240 5% 96%",
+        "--muted-foreground": "240 4% 46%",
+        "--accent": "240 5% 96%",
+        "--accent-foreground": "240 6% 10%",
+        "--destructive": "345 100% 58%",
+        "--destructive-foreground": "0 0% 100%",
+        "--border": "240 6% 90%",
+        "--input": "240 6% 90%",
+        "--ring": "186 100% 40%",
+        "--chart-1": "186 100% 40%",
+        "--chart-2": "258 90% 66%",
+        "--chart-3": "240 10% 20%",
+        "--chart-4": "345 100% 58%",
+        "--chart-5": "45 100% 50%"
+      },
+      "dark": {
+        "--background": "240 25% 2%",
+        "--foreground": "215 16% 91%",
+        "--card": "240 16% 4%",
+        "--card-foreground": "210 40% 98%",
+        "--popover": "240 16% 4%",
+        "--popover-foreground": "210 40% 98%",
+        "--primary": "186 100% 50%",
+        "--primary-foreground": "0 0% 0%",
+        "--secondary": "258 90% 66%",
+        "--secondary-foreground": "0 0% 100%",
+        "--muted": "240 16% 9%",
+        "--muted-foreground": "215 14% 65%",
+        "--accent": "240 16% 9%",
+        "--accent-foreground": "210 40% 98%",
+        "--destructive": "345 100% 58%",
+        "--destructive-foreground": "0 0% 100%",
+        "--border": "240 14% 14%",
+        "--input": "240 14% 14%",
+        "--ring": "186 100% 50%",
+        "--chart-1": "186 100% 50%",
+        "--chart-2": "258 90% 66%",
+        "--chart-3": "240 16% 25%",
+        "--chart-4": "345 100% 58%",
+        "--chart-5": "45 100% 50%"
+      }
+    }
+  },
+  "spacing_and_layout": {
+    "grid_system": "MODE B: THE 'CONTROL ROOM' GRID. Tight gaps (gap-4 or gap-6) for dashboards. Use grid-cols-1 md:grid-cols-3 lg:grid-cols-4. Span widgets appropriately to create density.",
+    "padding": "Generous padding inside containers. Cards must use p-6 or p-8.",
+    "radii": "Rounded cards requested by user. Use 'rounded-2xl' for major containers and 'rounded-lg' for inner elements. Keep concentric radii mathematical (parent radius > child radius).",
+    "layering": "Depth achieved through 1px border highlights and subtle glowing drop-shadows on active elements, NOT heavy gray shadows."
+  },
+  "component_styles": {
+    "glassmorphism": "Used specifically for fixed headers, prediction overlays, and floating action panels. Class pattern: 'bg-background/60 backdrop-blur-2xl border-b border-white/10 backdrop-saturate-150'.",
+    "cards": "Base card: 'bg-card border border-white/5 rounded-2xl relative overflow-hidden'. Add subtle noise texture overlay if possible.",
+    "prediction_result": "Hero component. Split view: Original vs Heatmap. Use a circular SVG confidence gauge (cyan for Real, red/purple for Fake). Artifact cards should be dense bento-box style below the main image.",
+    "heatmap_overlay": "Grad-CAM style. Use CSS mix-blend-mode: 'overlay' or 'color-dodge' with a linear/radial gradient map representing heat (Blue->Cyan->Yellow->Red).",
+    "charts": "Chart.js must be themed to match. Remove grid lines on X/Y axes (make them transparent/dotted white/5). Use primary (Cyan) and secondary (Purple) for pie/bar metrics.",
+    "buttons": "Primary CTAs: 'bg-primary text-black font-semibold hover:brightness-125 transition-all'. Secondary: 'border border-border bg-transparent text-foreground hover:bg-white/5'.",
+    "alerts": "Success: 'border-green-500/50 text-green-400 bg-green-500/10'. Error: 'border-destructive/50 text-destructive bg-destructive/10'."
+  },
+  "motion_and_interactions": {
+    "principles": "Forensic, snappy, precise. No slow, bouncy physics. Use quick eases.",
+    "framer_motion": {
+      "page_transition": "{ initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.3, ease: 'easeOut' } }",
+      "stagger_list": "{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.05 } } }",
+      "hover_card": "{ whileHover: { y: -2, transition: { duration: 0.15 } } }",
+      "prediction_scan_line": "Animated div sliding top to bottom over the image infinitely while loading: 'absolute inset-x-0 h-1 bg-primary blur-[2px] animate-[scan_2s_ease-in-out_infinite]'"
+    }
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "weight": "duotone",
+    "usage": "Use duotone for active/highlighted metrics, and regular for standard UI actions."
+  },
+  "image_urls": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/30766684/pexels-photo-30766684.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "3D abstract geometric structure with gold/black polygons",
+        "category": "landing_hero_bg",
+        "instructions": "Place in the background of the landing page hero. Lower opacity to 15% and apply a radial-gradient mask to blend it into the dark background."
+      }
+    ],
+    "dashboard_placeholders": [
+      {
+        "url": "https://images.unsplash.com/photo-1619324786147-702fd4261b42?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwyfHxwb3J0cmFpdCUyMGh1bWFuJTIwZmFjZSUyMHNjYW4lMjBncmlkfGVufDB8fHx8MTc4MjExMjIyOHww&ixlib=rb-4.1.0&q=85",
+        "description": "Wireframe human face scan",
+        "category": "prediction_demo_image_1",
+        "instructions": "Use as a demo/placeholder image in the History or Upload preview state showing structural mapping."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1673013632948-65b3e5214c89?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA4Mzl8MHwxfHNlYXJjaHwzfHxwb3J0cmFpdCUyMGh1bWFuJTIwZmFjZSUyMHNjYW4lMjBncmlkfGVufDB8fHx8MTc4MjExMjIyOHww&ixlib=rb-4.1.0&q=85",
+        "description": "Woman face bathed in blue light with red scan lines",
+        "category": "prediction_demo_heatmap",
+        "instructions": "Perfect default state for the Grad-CAM Heatmap overlay example."
+      }
+    ],
+    "danger_network_nodes": [
+      {
+        "url": "https://images.pexels.com/photos/4985154/pexels-photo-4985154.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Metallic nodes with red anomaly spheres",
+        "category": "404_or_error_bg",
+        "instructions": "Use for the 404 page background or critical system error states. Set opacity very low (10%) and saturate."
+      }
+    ]
+  },
+  "testing": {
+    "attributes": "All interactive and key informational elements MUST include a 'data-testid' attribute (e.g., data-testid='upload-dropzone', data-testid='scan-button')."
+  },
+  "instructions_to_main_agent": [
+    "Apply the HSL variables to src/index.css in the @layer base section.",
+    "Add tailwind configuration for animations: e.g., keyframes for the 'scan' line animation.",
+    "Implement Cabinet Grotesk, Plus Jakarta Sans, and JetBrains Mono fonts via fontsource or Google Fonts.",
+    "In the Dashboard, avoid generic card borders; use border-white/5 and subtle internal glows to match the Tactical Dark theme.",
+    "When building the Prediction pipeline page, the Heatmap must overlay exactly on the original image with a slider or toggle.",
+    "Always rely strictly on the `data-testid` standard provided."
+  ]
+}
